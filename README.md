@@ -1,4 +1,4 @@
-# Delta Ripple
+# Volatility Skew and Credit Richness for Overnight Nifty Credit Spreads
 
 **Volatility Skew and Credit Richness for Overnight Credit Spreads**
 
