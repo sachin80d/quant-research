@@ -1,10 +1,10 @@
-# Delta Ripple: Volatility Skew and Credit Richness for Overnight Credit Spreads
+# Volatility Skew and Credit Richness for Overnight Credit Spreads
 
 *Independent quantitative research · Working paper · December 2026*
 
 # 1. Research Motivation and Hypothesis
 
-Delta Ripple is a dual-alpha framework for selling NIFTY option credit spreads. Volatility skew identifies potential relative mispricing (Alpha 1); normalized credit richness establishes whether the indicated credit is expensive (Alpha 2). Confirmation assesses profitable premium contraction and adverse premium expansion; holding and exit rules govern monetization.
+This is a dual-alpha framework for selling NIFTY option credit spreads. Volatility skew identifies potential relative mispricing (Alpha 1); normalized credit richness establishes whether the indicated credit is expensive (Alpha 2). Confirmation assesses profitable premium contraction and adverse premium expansion; holding and exit rules govern monetization.
 
 ## Conceptual framework
 
