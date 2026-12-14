@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Independent quantitative research on volatility skew, normalized credit richness and overnight NIFTY credit spreads."><title>Delta Ripple: Volatility Skew and Credit Richness for Overnight Credit Spreads</title><style>
+:root{color-scheme:light;--text:#182b38;--muted:#5b6b76;--accent:#146c70;--border:#dbe4e9;--soft:#f5f8fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--text);font:16px/1.74 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--border);background:var(--soft);padding:15px 24px}header div{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}header strong{font-size:15px;letter-spacing:.1em;text-transform:uppercase}header span{font-size:13px;color:var(--muted)}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:48px;padding:36px 26px 64px}
+nav{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;padding-right:18px;border-right:1px solid var(--border);font-size:13px;line-height:1.45}nav h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;border:0;margin:0 0 12px}nav a{display:block;text-decoration:none;margin:8px 0;color:var(--muted)}nav .h1{font-weight:650;color:var(--text);margin-top:18px}nav .h2{padding-left:12px}nav a:hover{color:var(--accent);text-decoration:underline}
+main{max-width:850px;min-width:0}h1,h2,h3{line-height:1.27;scroll-margin-top:18px}main>h1:first-child{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4.3vw,49px);letter-spacing:-.035em;margin:0 0 16px}main h1:not(:first-child){font-size:28px;margin-top:50px;border-top:2px solid var(--border);padding-top:22px}main h2{font-size:22px;margin-top:33px}main h3{font-size:17px;margin-top:24px}p{margin:0 0 17px}a{color:var(--accent)}p em{color:var(--muted)}ul{padding-left:22px}li{margin:5px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin:20px 0 24px;display:block;overflow-x:auto}th,td{text-align:left;border-bottom:1px solid var(--border);padding:11px 13px;vertical-align:top}th{background:var(--soft);font-weight:650}figure{margin:22px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}iframe{border:0;width:100%;display:block;background:#fff}figcaption{font-size:13px;color:var(--muted);background:var(--soft);padding:10px 14px;border-top:1px solid var(--border)}.equation{overflow-x:auto;padding:14px 8px;margin:12px 0 20px;background:var(--soft);border-radius:8px}footer{max-width:1180px;margin:auto;padding:20px 26px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:800px){.layout{display:block;padding:24px 18px}nav{position:static;border-right:0;border-bottom:1px solid var(--border);max-height:none;margin-bottom:30px;padding:0 0 14px}nav a{display:inline-block;margin:3px 8px 3px 0}nav .h2{padding-left:0}main>h1:first-child{font-size:35px}iframe{max-width:100%}}
+@media print{header,nav,footer{display:none}.layout{display:block;padding:0}main{max-width:none}figure,table,.equation{break-inside:avoid}a{color:inherit}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body><header><div><strong>Delta Ripple Research</strong><span>Independent working paper · December 2026</span></div></header><div class="layout"><nav aria-label="Contents"><h2>Contents</h2><a class="h1" href="#1-research-motivation-and-hypothesis">1. Research Motivation and Hypothesis</a><a class="h2" href="#conceptual-framework">Conceptual framework</a><a class="h2" href="#1-1-alpha-1-volatility-skew-as-an-indication-of-mispricing">1.1 Alpha 1: Volatility skew as an indication of mispricing</a><a class="h2" href="#1-2-alpha-2-normalized-credit-richness-as-expensiveness">1.2 Alpha 2: Normalized credit richness as expensiveness</a><a class="h2" href="#1-3-monetization-how-long-should-the-spread-be-held">1.3 Monetization: how long should the spread be held?</a><a class="h1" href="#2-premium-decay-and-risk-confirmation">2. Premium decay and risk confirmation</a><a class="h2" href="#2-1-option-volume-confirmation-activity-decay-and-risk">2.1 Option volume confirmation: activity, decay and risk</a><a class="h2" href="#2-2-how-decay-and-risk-are-measured">2.2 How decay and risk are measured</a><a class="h2" href="#2-3-adverse-semivariance-contraction">2.3 Adverse semivariance contraction</a><a class="h2" href="#2-4-expected-overnight-gap">2.4 Expected overnight gap</a><a class="h2" href="#2-5-iv-rv-confirmation">2.5 IV/RV confirmation</a><a class="h2" href="#2-6-what-the-evidence-tells-us">2.6 What the evidence tells us</a><a class="h2" href="#research-scope-and-disclosure">Research scope and disclosure</a></nav><main><h1 id="delta-ripple-volatility-skew-and-credit-richness-for-overnight-credit-spreads">Delta Ripple: Volatility Skew and Credit Richness for Overnight Credit Spreads</h1>
+<p><em>Independent quantitative research · Working paper · December 2026</em></p>
+<h1 id="1-research-motivation-and-hypothesis">1. Research Motivation and Hypothesis</h1>
+<p>Delta Ripple is a dual-alpha framework for selling NIFTY option credit spreads. Volatility skew identifies potential relative mispricing (Alpha 1); normalized credit richness establishes whether the indicated credit is expensive (Alpha 2). Confirmation assesses profitable premium contraction and adverse premium expansion; holding and exit rules govern monetization.</p>
+<h2 id="conceptual-framework">Conceptual framework</h2>
+<figure><iframe title="Conceptual framework — from mispricing to monetization" src="assets/framework.html" style="height:620px" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Conceptual framework — from mispricing to monetization · <a href="assets/framework.html" target="_blank" rel="noopener">Open full view</a></figcaption></figure>
+<ul>
+<li>
+<p><strong>Alpha 1 — Mispricing:</strong> Detect an unusually rich side of the volatility surface relative to its own history.</p>
+</li>
+<li>
+<p><strong>Alpha 2 — Expensiveness:</strong> Establish whether the indicated credit is above its historical normalized median.</p>
+</li>
+<li>
+<p><strong>Hypothesis:</strong> Both anomalies may normalize. Expensive credit offers a potential selling opportunity; buying cheap credit is outside this strategy's scope.</p>
+</li>
+<li>
+<p><strong>Confirmation:</strong> Seek evidence of profitable credit contraction and reduced adverse premium expansion.</p>
+</li>
+<li>
+<p><strong>Monetization:</strong> Allow time for premium capture, subject to defined-risk and expiry constraints.</p>
+</li>
+</ul>
+<p>A statistical anomaly is not proof of mispricing: risk premiums can be justified. A CE spread may profit when NIFTY falls, moves sideways or rises modestly if time decay and repricing outweigh adverse delta exposure. The converse applies to PE spreads. The relevant outcome is net spread premium, after costs.</p>
+<h2 id="1-1-alpha-1-volatility-skew-as-an-indication-of-mispricing">1.1 Alpha 1: Volatility skew as an indication of mispricing</h2>
+<p>The volatility smile describes how implied volatility varies across strikes. Reconstructing it at constant absolute forward delta (10Δ, 25Δ and 40Δ) and forward ATM avoids confusing an ATM strike change with an actual change in relative volatility pricing.</p>
+<p>Define the normalized 25-delta skew as</p>
+<div class="equation">\[s_t=100\frac{\sigma_{25\Delta P,t}-\sigma_{25\Delta C,t}}{\sigma_{ATM,t}}\]</div>
+<p>The numerator compares 25-delta put and call IVs; dividing by ATM IV expresses the difference relative to the prevailing volatility level. Unusually high skew indicates relatively rich puts; unusually low skew indicates relatively rich calls. Historical ranks and the existing asymmetric confirmation rules identify qualifying opportunities.</p>
+<p><strong>Observed example — 11 June 2026.</strong> For weekly options expiring on 16 June, the preceding 750 valid observations give a median skew of 6.62% and a 90th percentile of 9.96%. These are descriptive reference levels, not exact strategy entry thresholds.</p>
+<table>
+<thead>
+<tr>
+<th>Time (IST)</th>
+<th style="text-align:right">Normalized skew</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11:24</td>
+<td style="text-align:right">6.26%</td>
+<td>Near normal</td>
+</tr>
+<tr>
+<td>13:11</td>
+<td style="text-align:right">13.04%</td>
+<td>Abnormally rich put wing</td>
+</tr>
+<tr>
+<td>13:23</td>
+<td style="text-align:right">11.18%</td>
+<td>Backtested PE entry</td>
+</tr>
+<tr>
+<td>14:47</td>
+<td style="text-align:right">6.42%</td>
+<td>Skew returns near normal</td>
+</tr>
+</tbody>
+</table>
+<p>The normal smile is already asymmetric. Normalization means returning towards its prevailing structure, not a flat smile. The selected 23,250/22,850 PE spread earned approximately ₹4,888 net in the historical replay. This retrospective example illustrates the hypothesis, not independent proof that skew caused the profit.</p>
+<h3 id="figure-1-evolution-of-the-observed-iv-smile">Figure 1. Evolution of the observed IV smile</h3>
+<p>The animation shows observed five-minute snapshots and highlighted event times. The horizontal axis is forward log-moneyness, 100 ln(K/F); the vertical axis is annualized IV (%). The curves interpolate historical quotes at constant delta, without artificial intermediate snapshots.</p>
+<figure><iframe title="Historical NIFTY IV smile transition — 11 June 2026" src="assets/iv-smile.html" style="height:690px" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Historical NIFTY IV smile transition — 11 June 2026 · <a href="assets/iv-smile.html" target="_blank" rel="noopener">Open full view</a></figcaption></figure>
+<h2 id="1-2-alpha-2-normalized-credit-richness-as-expensiveness">1.2 Alpha 2: Normalized credit richness as expensiveness</h2>
+<p>Skew describes relative pricing across the smile. It does not establish that the indicated credit is expensive enough to sell. Alpha 2 compares reference spread premium with the market-implied scale of movement.</p>
+<p>For either option side j (CE or PE), define normalized credit richness as</p>
+<div class="equation">\[R_{j,t}=\frac{P_{ATM,j,t}-P_{25\Delta,j,t}}{F_t\,\sigma_{ATM,t}\sqrt{T_t}}\]</div>
+<p>The numerator is ATM premium minus interpolated 25-delta OTM premium, for the same side and expiry. The denominator is expiry-matched forward F multiplied by annualized ATM IV (decimal) and √T, where T is time to expiry in years. The dimensionless result permits comparison across index levels, volatility regimes and maturities. The reference spread is a pricing benchmark, not necessarily the traded hedge.</p>
+<p>M is the median richness from eligible minutes in the preceding 20 sessions (minimum 1,000 observations). The tested CE benchmark uses CE history; the PE benchmark pools CE and PE history.</p>
+<div class="equation">\[\alpha_{2,j,t}=\frac{R_{j,t}}{M_{j,t}},\qquad \alpha_{2,j,t}\geq 1\]</div>
+<p>A ratio at or above one means above-normal credit richness, not necessarily an extreme anomaly or proven fair-value mispricing. Combining the alphas avoids relying solely on smile shape or premium size.</p>
+<p><strong>Empirical support.</strong> Over 2022–2026, adding the richness condition increased simulated net P&amp;L per trade from ₹690 to ₹1,639. RV-based denominator alternatives and further RV normalization were less profitable in the tested strategy. This supports IV-normalized richness as a complementary alpha, subject to historical selection.</p>
+<h2 id="1-3-monetization-how-long-should-the-spread-be-held">1.3 Monetization: how long should the spread be held?</h2>
+<p>The holding horizon must allow the two alphas to normalize and the actual spread to decay, without unnecessarily extending directional, gap and expiry risk. These processes need not occur at the same speed.</p>
+<h3 id="measurement-of-time-to-normalization">Measurement of time to normalization</h3>
+<p>An episode begins when normalized skew crosses its prior 750-observation Q90 or Q10 from the opposite side of the median. The median is fixed at episode onset; the first return to it defines normalization time. Credit richness normalization similarly means a return to its entry-fixed median. Joint normalization requires both conditions simultaneously.</p>
+<p>The studies cover 2022–2026 and follow the same expiry for up to 1,125 trading minutes (three standard sessions). Incomplete observations and contract rolls are censored, not treated as successes. Restricted means cap durations at this horizon.</p>
+<p>Rolling 30- and 60-session estimates exclude the latest three sessions to allow outcomes to mature. Small episode counts make individual estimates noisy.</p>
+<h3 id="figure-2-rolling-mean-time-to-skew-normalization-2022-2026">Figure 2. Rolling mean time to skew normalization, 2022–2026</h3>
+<p>One and two standard trading sessions correspond to 375 and 750 trading minutes. Hollow markers identify estimates based on fewer than eight episodes.</p>
+<figure><iframe title="Figure 2 — Rolling 30- and 60-session mean normalization time" src="assets/normalization.html" style="height:480px" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Figure 2 — Rolling 30- and 60-session mean normalization time · <a href="assets/normalization.html" target="_blank" rel="noopener">Open full view</a></figcaption></figure>
+<h3 id="how-quickly-does-skew-normalize">How quickly does skew normalize?</h3>
+<table>
+<thead>
+<tr>
+<th>Skew normalization cohort</th>
+<th style="text-align:right">By 375 min</th>
+<th style="text-align:right">By 750 min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General anomalies (423)</td>
+<td style="text-align:right">77%</td>
+<td style="text-align:right">86%</td>
+</tr>
+<tr>
+<td>Earlier research trade entries (49)</td>
+<td style="text-align:right">45%</td>
+<td style="text-align:right">74%</td>
+</tr>
+</tbody>
+</table>
+<p>Skew tends to persist longer in selected trade entries than in general anomalies. This motivates allowing overnight holding, but the cohorts differ in selection and cannot establish causation.</p>
+<h3 id="credit-richness-normalizes-sooner-than-skew">Credit richness normalizes sooner than skew</h3>
+<p>Across 328 frozen entries, 324 exhibited a reference-credit median crossing. In a common cohort of 46 entries with three sessions of scheduled runway, restricted mean durations illustrate the different timescales:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th style="text-align:right">Restricted mean duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit first crossing</td>
+<td style="text-align:right">19 min</td>
+</tr>
+<tr>
+<td>Credit normalized for 15 consecutive minutes</td>
+<td style="text-align:right">200–221 min</td>
+</tr>
+<tr>
+<td>Skew first crossing</td>
+<td style="text-align:right">465–486 min</td>
+</tr>
+<tr>
+<td>Joint normalization</td>
+<td style="text-align:right">550–571 min</td>
+</tr>
+</tbody>
+</table>
+<p>The rolling ATM-to-25-delta benchmark can normalize without the traded spread becoming profitable; around half of observed credit crossings involved a different ATM strike. Joint alpha normalization is not itself a validated exit rule.</p>
+<p><em>Research record (private experiment outputs, not distributed): credit_normalization_duration_experiment/events.parquet and summary.csv; frozen strategy entries through 3 December 2026.</em></p>
+<h3 id="actual-premium-capture-is-the-economic-objective">Actual premium capture is the economic objective</h3>
+<p>For fixed legs, C₀ is entry credit and Cₜ is the subsequent short-minus-hedge premium. With 65 units and assumed round-trip cost f = ₹110.97, the fraction of maximum net credit profit captured is:</p>
+<div class="equation">\[G_t=\frac{65(C_0-C_t)-f}{65C_0-f}\]</div>
+<p>Gₜ &gt; 0 means profitable contraction after costs. First passage to capture targets measures monetization independently of strategy exits, using minute-open spread marks that do not guarantee executable quotes.</p>
+<table>
+<thead>
+<tr>
+<th>Time available</th>
+<th style="text-align:right">Probability of reaching 50% net capture (46 complete paths)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>375 min</td>
+<td style="text-align:right">37%</td>
+</tr>
+<tr>
+<td>750 min</td>
+<td style="text-align:right">59%</td>
+</tr>
+<tr>
+<td>1,125 min</td>
+<td style="text-align:right">61%</td>
+</tr>
+</tbody>
+</table>
+<p>The restricted mean time to 50% capture is approximately 665 minutes, longer than joint normalization. Signal normalization and economic monetization operate on different timescales.</p>
+<p>In the full 328-trade cohort, approximately 80% eventually reached 50% capture on observed paths, but only 55% reached it while held or at exit. Post-exit opportunities do not establish that holding longer would have been profitable: risk exits and portfolio occupancy matter.</p>
+<p>Price movement, theta and IV changes jointly determine the fixed spread's mark. Neither a reference-credit crossing nor joint alpha normalization guarantees economic profit.</p>
+<p><em>Research record (private experiment outputs, not distributed): fixed_credit_capture_experiment/study.py, summarize.py, marks.parquet, events.csv and summary.csv; frozen primary entries through 3 December 2026.</em></p>
+<h3 id="why-a-maximum-horizon-of-approximately-two-trading-sessions">Why a maximum horizon of approximately two trading sessions?</h3>
+<p>Most incremental benefit in the common 46-entry cohort arrives by 750 trading minutes; the additional session provides little further increase in 50% capture probability. This supports testing a two-session horizon.</p>
+<p><strong>Portfolio evidence.</strong> Extending the timed exit to the second subsequent session, retaining the same entry and normalization-exit rules, increased historical simulated net profit from ₹4.73 lakh to ₹5.32 lakh and modestly reduced closed-trade drawdown. The improvement was not uniform (2023 deteriorated).</p>
+<p>The selected maximum exit is 14:57 IST on the second subsequent trading session, or the expiry cutoff if earlier. Risk exits and profit targets retain precedence. A separate exit is available when skew reaches its entry-fixed 30-session mean for five consecutive minutes and at least 50% of maximum net credit profit is captured. The statistical median used in the study differs from this exit mean.</p>
+<p>Durations are trading minutes, not elapsed calendar time. Results depend on selected cohorts, same-expiry marks and historical reference definitions; they are not held-out validation.</p>
+<p><em>Research record (private experiment outputs, not distributed): skew_duration_experiment/summary.csv and trade_entry_episodes.csv; rolling30_holding_experiment/daily_duration.csv and annual.csv. Historical cohort statistics through 11 December 2026; strategy replay entry dates through 3 December 2026.</em></p>
+<h1 id="2-premium-decay-and-risk-confirmation">2. Premium decay and risk confirmation</h1>
+<p>Confirmation concerns the path of the traded spread, not a mandatory forecast of NIFTY direction. Decay confirmation seeks greater probability, magnitude or speed of profitable contraction. Risk confirmation seeks lower probability or magnitude of adverse expansion. Either can be useful independently.</p>
+<h2 id="2-1-option-volume-confirmation-activity-decay-and-risk">2.1 Option volume confirmation: activity, decay and risk</h2>
+<h3 id="economic-rationale">Economic rationale</h3>
+<p>Relative put/call volume reveals unusual activity, which may arise from hedging, speculation or position adjustment. Unsigned volume does not establish buying versus selling pressure or the direction of the underlying.</p>
+<p>At each decision, V is the sum of the preceding 15 completed one-minute volumes at the current forward-ATM strike and same expiry.</p>
+<div class="equation">\[L_t=\ln\left(\frac{V_{PE,t}^{(15)}}{V_{CE,t}^{(15)}}\right)\]</div>
+<p>Both volumes must be positive and complete. The logarithm makes reciprocal ratios symmetric around zero. Holding the strike fixed within the window avoids mixing contracts.</p>
+<p>High PCR means the ratio reaches the prior 20-session Q90. The PE branch accepts recent high PCR within 15 minutes of the decision with current skew rank ≥0.8. The CE branch uses asymmetric rank switching and arming, including a PCR bypass under some conditions.</p>
+<h3 id="secondary-evidence-underlying-direction">Secondary evidence: underlying direction</h3>
+<p>Standalone correlations with future NIFTY returns are close to zero. Across 851 first skew-anomaly dates, high PCR did not improve aggregate next-session directional accuracy (56% without versus 53% with). Moving-block intervals include zero.</p>
+<h3 id="figure-3-underlying-direction-accuracy-with-and-without-high-pcr">Figure 3. Underlying-direction accuracy with and without high PCR</h3>
+<figure><iframe title="Figure 3 — Directional accuracy with and without recent high PCR" src="assets/pcr-direction.html" style="height:410px" sandbox="allow-scripts" loading="lazy"></iframe><figcaption>Figure 3 — Directional accuracy with and without recent high PCR · <a href="assets/pcr-direction.html" target="_blank" rel="noopener">Open full view</a></figcaption></figure>
+<h3 id="economic-interpretation">Economic interpretation</h3>
+<p>PCR is better understood as a possible activity and entry-timing confirmation. On PE entry-screen candidates, it reduces the restricted mean time to 50% net capture from 298 to 257 minutes, without convincingly improving terminal profit probability or severe adverse-expansion risk. The CE comparison includes the existing bypass branch.</p>
+<p>The speed improvement is nominally significant, but exploratory. The inherited PCR screen is retained; its usefulness cannot be inferred from underlying-direction accuracy alone.</p>
+<p><em>Research record (private experiment outputs, not distributed): volume_direction_experiment/study.py, correlations.csv, events.csv, bootstrap.csv and first_q80_pe.csv. Event dates 3 January 2022 through 3 December 2026.</em></p>
+<h3 id="entry-screen-selectivity">Entry-screen selectivity</h3>
+<p>Removing the PE PCR requirement increases qualifying opportunity dates from 97 to 266. These are not executed trades; delayed entry, portfolio occupancy and asymmetric CE logic require stateful ablation.</p>
+<h2 id="2-2-how-decay-and-risk-are-measured">2.2 How decay and risk are measured</h2>
+<p>Decay is evaluated using Gₕ from Section 1.3: terminal net profit, median capture and first passage to a capture target. Risk is evaluated independently using the worst adverse premium expansion of the same fixed contracts.</p>
+<p>For entry credit C₀ and future mark Cᵤ, define</p>
+<div class="equation">\[MAE_h=\frac{\max_{0\leq u\leq h}C_u-C_0}{C_0}\]</div>
+<p>MAE measures the worst premium expansion relative to entry, even if the spread eventually profits. We examine threshold probabilities; 44.58% corresponds to the frozen credit-based stop coefficient, but a threshold touch is not identical to realized stop execution.</p>
+<p>The study uses 1,881 distinct feasible opportunities across 2022–2026. Each gate is compared on first otherwise-qualifying daily opportunities, accepted versus rejected, with a ₹20,000 defined-risk budget and 65 units. Fixed strikes are followed independently of exits; incomplete paths are excluded at the relevant horizon. Cohorts differ across rules and are not matched populations.</p>
+<p>Statistical intervals use 5,000 calendar moving-block bootstrap replications. Results are exploratory, unadjusted for multiple testing, and not based on an untouched holdout. Unreached capture targets contribute the full horizon to the restricted mean.</p>
+<h2 id="2-3-adverse-semivariance-contraction">2.3 Adverse semivariance contraction</h2>
+<p>Adverse underlying movement is upward for CE and downward for PE. Adverse semivariance measures the intensity of those moves, rather than merely their direction. For completed one-minute log returns rᵢ, define the side-specific 15-minute sums:</p>
+<div class="equation">\[A_{CE,t}=\sum_{i=t-14}^{t}\max(r_i,0)^2,\qquad A_{PE,t}=\sum_{i=t-14}^{t}\min(r_i,0)^2\]</div>
+<div class="equation">\[\widetilde A_{j,t}=\frac{A_{j,t}}{\overline A_{j,\mathrm{clock}(t),20}},\qquad \frac{\widetilde A_{j,t}}{\widetilde A_{j,t-15}}&lt;1\]</div>
+<p>The denominator is mean adverse semivariance at the same clock window over the preceding 20 fully observed sessions. The gate passes when normalized adverse variation contracts relative to the preceding window. It applies only in the existing strict CE regime and eligible episodes.</p>
+<p><strong>Empirical support.</strong> Within the intended strict CE regime (148 candidate dates), profitable contraction at 375 minutes increases from 49% to 66%, although NIFTY directional accuracy barely changes. The probability of reaching 44.58% adverse expansion falls from 52% to 34% (95% interval for the difference: −34 to −3 percentage points). Both findings support the rule's intended role. General CE evidence is weaker and PE results are unfavourable; retain only the conditional strict CE application.</p>
+<h2 id="2-4-expected-overnight-gap">2.4 Expected overnight gap</h2>
+<p>An overnight gap can expand a spread's premium before a risk exit is possible. The model forecasts the close-to-next-open log return (15:29 to 09:16), normalized by expected holding-horizon volatility:</p>
+<div class="equation">\[y_{gap}=\frac{\ln(S_{next,09:16}/S_{15:29})}{\sqrt{V_{hold}}}\]</div>
+<p>A prior-only, monthly Bayesian Ridge model uses price, options, futures and calendar features, with equal aggregate weight per date. The frozen entry veto applies to PE when the first eligible candidate's forecast is negative; a negative forecast is favourable to CE in the diagnostic only.</p>
+<p>Standalone gap-sign accuracy is about 56%, no better than an always-up benchmark. The PE veto has only four adverse-forecast observations; its exact-control portfolio ablation yields a small, statistically inconclusive benefit. Retain it as inherited, not as a validated predictor.</p>
+<p><strong>CE diagnostic.</strong> A favourable forecast raises the probability of profitable contraction by the next opening from 58% to 77% and reduces the probability of 44.58% adverse expansion within 375 minutes from 40% to 23%. The latter remains nominally significant across block lengths but fades at the longer next-session exit horizon. A mandatory CE gate has not been validated in portfolio replay.</p>
+<h2 id="2-5-iv-rv-confirmation">2.5 IV/RV confirmation</h2>
+<p>IV represents market-implied uncertainty; RV describes recent realized movement. A ratio above one selects a potentially favourable premium-selling environment. The inherited condition compares annualized ATM IV with trailing 20 completed daily log returns (population standard deviation, annualized by √252).</p>
+<div class="equation">\[VRP_t=\frac{\sigma_{ATM,t}}{\sqrt{252}\,\operatorname{sd}_{20}(r_d)},\qquad VRP_t&gt;1\]</div>
+<p>The trailing ratio does not reliably distinguish whether implied variance will exceed subsequently realized variance at expiry: observed probabilities are about 76% in both groups. It is an empirical selection condition, not a direct measure of future variance risk premium.</p>
+<p><strong>CE decay evidence.</strong> By next-session 14:57, profitable contraction rises from 49% to 65% (nominal 95% uplift interval +2 to +28 pp) and median net capture from −8% to 34%. PE evidence is mixed. Severe adverse-expansion evidence for CE remains inconclusive.</p>
+<p><strong>Portfolio evidence.</strong> The fully resolved gate ablation reproduces all 328 frozen control trades, retaining inherited fitted decisions and exits.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align:right">Without IV/RV gate</th>
+<th style="text-align:right">With IV/RV gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net P&amp;L</td>
+<td style="text-align:right">₹4.83 lakh</td>
+<td style="text-align:right">₹5.38 lakh</td>
+</tr>
+<tr>
+<td>Max closed-trade DD</td>
+<td style="text-align:right">₹25,108</td>
+<td style="text-align:right">₹19,143</td>
+</tr>
+<tr>
+<td>Net P&amp;L per trade</td>
+<td style="text-align:right">₹1,215</td>
+<td style="text-align:right">₹1,639</td>
+</tr>
+</tbody>
+</table>
+<p>The gate improves observed profit in every year, but the incremental portfolio P&amp;L interval includes zero. Retain it for now. A maturity-matched alternative would compare implied variance σ²ATM T with forecast physical variance over the same remaining sessions and gaps; this remains a research hypothesis.</p>
+<h2 id="2-6-what-the-evidence-tells-us">2.6 What the evidence tells us</h2>
+<p>The strict CE semivariance gate has the clearest historical evidence for both decay and risk confirmation. By next-session 14:57, the probability of ≥50% adverse expansion falls from 54% to 34%. The favourable CE gap forecast has shorter-horizon risk evidence; IV/RV has stronger CE decay than severe-risk evidence. PCR has limited evidence of faster capture rather than reliable risk reduction.</p>
+<h3 id="evidence-based-classification">Evidence-based classification</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Decay confirmation</th>
+<th>Risk confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCR</td>
+<td>Some evidence of faster decay</td>
+<td>Weak</td>
+</tr>
+<tr>
+<td>Strict CE semivariance</td>
+<td>Strong supporting evidence</td>
+<td>Strong supporting evidence</td>
+</tr>
+<tr>
+<td>CE gap forecast</td>
+<td>Some supporting evidence</td>
+<td>Positive at shorter horizons</td>
+</tr>
+<tr>
+<td>IV/RV – CE</td>
+<td>Positive</td>
+<td>Promising but inconclusive for severe expansion</td>
+</tr>
+<tr>
+<td>IV/RV – PE</td>
+<td>Weak</td>
+<td>Inconclusive</td>
+</tr>
+</tbody>
+</table>
+<p>The table summarizes historical supporting evidence, not causal guarantees or proof of incremental value when rules are combined. Cohorts are distinct, the sample has been repeatedly studied, and minute-open marks miss intraminute extremes. No new mandatory gate is implied.</p>
+<p><em>Research record (private experiment outputs, not distributed): decay_confirmation_experiment/study.py, summarize.py, contracts.parquet, marks.parquet, outcomes.parquet, stats.csv, bootstrap.csv, adverse.py, adverse_probabilities.csv and adverse_bootstrap.csv; semivariance_direction_experiment/; gap_direction_validation_experiment/; vrp_validation_experiment/frozen_like_results.csv and post_backfill_portfolio_bootstrap.csv. Frozen primary replay entry dates through 3 December 2026.</em></p>
+<h3 id="further-research-not-part-of-the-frozen-specification">Further research (not part of the frozen specification)</h3>
+<ul>
+<li>
+<p>[ ] Complete fully regenerated PCR ablations and investigate volume momentum, price and open-interest context.</p>
+</li>
+<li>
+<p>[ ] Evaluate side-specific and joint decay/risk confirmation, including adverse semivariance, directional efficiency, skew dynamics and expiry-cycle migration.</p>
+</li>
+<li>
+<p>[ ] Replay a CE gap gate and compare maturity-matched expected variance with trailing IV/RV.</p>
+</li>
+<li>
+<p>[ ] Refine stop, target and holding-period distributions using interpretable measures rather than year-specific optimization.</p>
+</li>
+<li>
+<p>[ ] Validate execution robustness and use prospective or untouched data before promoting any replacement.</p>
+</li>
+</ul>
+<p>The frozen checkpoint remains unchanged. Prioritize interpretable, cross-year evidence; detailed statistics and diagnostic variants remain available in the cited experiment outputs.</p>
+<h2 id="research-scope-and-disclosure">Research scope and disclosure</h2>
+<p>This independent, AI-assisted working paper has not been peer reviewed. The results are historical simulations, not live returns or investment advice. The production trading engine, broker integrations, raw options and futures data, and complete reproducibility datasets are not distributed. Figures contain derived historical research observations; public redistribution rights must be cleared before release. The literature review and independent prospective validation remain future work.</p>
+</main></div><footer>Historical quantitative research · Not investment advice · Working draft</footer></body></html>
